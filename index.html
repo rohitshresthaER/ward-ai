@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#003893" />
+  <meta name="description" content="Gundu Smart Ward — AI citizen assistant for Ward No. 7, Suryabinayak Municipality" />
+
+  <title>Gundu Smart Ward | गुण्डु स्मार्ट वडा</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    .main-navigation {
+      background: #003893;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .main-navigation a {
+      display: inline-block;
+      color: white;
+      text-decoration: none;
+      padding: 15px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .main-navigation a:hover,
+    .main-navigation a:focus {
+      background: #e63946;
+      border-radius: 4px;
+    }
+
+    #services,
+    #assistant,
+    #contact,
+    #quick-tips,
+    #notices {
+      scroll-margin-top: 90px;
+    }
+
+    @media (max-width: 650px) {
+      .nav-inner {
+        gap: 0;
+        padding: 5px;
+      }
+
+      .main-navigation a {
+        padding: 10px 9px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <div class="flag-strip" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <div class="logo-wrap">
+        <div class="logo-circle logo-img-circle" aria-hidden="true">
+          <img class="logo-img" src="OIP.webp" alt="Logo" width="56" height="56" />
+        </div>
+      </div>
+
+      <div class="header-text">
+        <p class="gov-line">नेपाल सरकार · Government of Nepal</p>
+        <p class="muni-line">सूर्यविनायक नगरपालिका · Suryabinayak Municipality</p>
+        <h1>गुण्डु स्मार्ट वडा · Gundu Smart Ward</h1>
+        <p class="ward-line">वडा नं. ७ · Ward No. 7 · Bhaktapur</p>
+      </div>
+
+      <div class="logo-wrap">
+        <div class="logo-circle secondary flag-circle" aria-label="Nepal flag">
+          <img class="nepal-flag" src="f1.gif" alt="Flag of Nepal" width="100" height="100" />
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN NAVIGATION -->
+  <nav class="main-navigation" aria-label="Main Navigation">
+    <div class="nav-inner">
+
+      <a href="index.html">Home</a>
+
+      <a href="#services">Services</a>
+
+      <a href="#assistant">AI Assistant</a>
+
+      <a href="notice.html">Notices</a>
+
+      <a href="complaint.html">Complaints</a>
+
+      <a href="#contact">Contact</a>
+
+      <a href="#quick-tips">Quick Tips</a>
+
+    </div>
+  </nav>
+
+  <!-- NOTICE BAR -->
+  <div class="notice-bar" id="notices" role="region" aria-label="Important notices">
+
+    <div class="notice-label">IMPORTANT</div>
+
+    <div class="notice-track-wrap">
+      <div class="notice-track" id="notice-track">
+
+        <span class="notice-item">⚠️ DEMO VERSION — Sample information only; ward verification pending</span>
+        <span class="notice-item">📋 Most registrations must be done within 35 days</span>
+        <span class="notice-item">📞 Ward Office: 01-5090155 · Municipality: 01-6619625</span>
+        <span class="notice-item">📄 Bring original documents and photocopies when visiting the ward</span>
+        <span class="notice-item">🔔 डेमो संस्करण — नमुना जानकारी मात्र; वडाको पुष्टि बाँकी</span>
+        <span class="notice-item">⏰ दर्ता प्रायः ३५ दिनभित्र गर्नुपर्छ · कागजात सक्कल र प्रतिलिपि लैजानुहोस्</span>
+
+        <span class="notice-item">⚠️ DEMO VERSION — Sample information only; ward verification pending</span>
+        <span class="notice-item">📋 Most registrations must be done within 35 days</span>
+        <span class="notice-item">📞 Ward Office: 01-5090155 · Municipality: 01-6619625</span>
+        <span class="notice-item">📄 Bring original documents and photocopies when visiting the ward</span>
+        <span class="notice-item">🔔 डेमो संस्करण — नमुना जानकारी मात्र; वडाको पुष्टि बाँकी</span>
+        <span class="notice-item">⏰ दर्ता प्रायः ३५ दिनभित्र गर्नुपर्छ · कागजात सक्कल र प्रतिलिपि लैजानुहोस्</span>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="side">
+
+      <!-- SERVICES SECTION -->
+      <section class="card services-card" id="services">
+
+        <div class="card-head">
+          <h2 data-i18n="services">Services <span>/ सेवाहरू</span></h2>
+        </div>
+
+        <div id="category-filter" class="category-filter" role="tablist"></div>
+
+        <div id="service-buttons" class="service-grid"></div>
+
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section class="card contact-card" id="contact">
+
+        <h2 data-i18n="contact">Contact <span>/ सम्पर्क</span></h2>
+
+        <ul class="contact-list">
+
+          <li>
+            <span class="contact-label">Ward Office / वडा कार्यालय</span>
+            <a href="tel:015090155">01-5090155</a>
+          </li>
+
+          <li>
+            <span class="contact-label">Municipality / नगरपालिका</span>
+            <a href="tel:016619625">01-6619625</a>
+          </li>
+
+          <li>
+            <span class="contact-label">Email</span>
+            <a href="mailto:official@suryabinayakmun.gov.np">
+              official@suryabinayakmun.gov.np
+            </a>
+          </li>
+
+          <li>
+            <span class="contact-label">Website</span>
+            <a href="https://www.suryabinayakmun.gov.np" target="_blank" rel="noopener">
+              suryabinayakmun.gov.np
+            </a>
+          </li>
+
+        </ul>
+
+        <p class="note" data-i18n="officeHoursNote">
+          Office hours: to be confirmed with the ward office.
+        </p>
+
+      </section>
+
+      <!-- QUICK TIPS SECTION -->
+      <section class="card quick-tips" id="quick-tips">
+
+        <h2 data-i18n="quickTips">Quick Tips <span>/ द्रुत सुझाव</span></h2>
+
+        <ul class="tips-list">
+          <li data-i18n="tip1">Most registrations have a 35-day deadline.</li>
+          <li data-i18n="tip2">Bring original documents + photocopies.</li>
+          <li data-i18n="tip3">Call the ward office before visiting.</li>
+        </ul>
+
+      </section>
+
+    </aside>
+
+    <!-- AI ASSISTANT SECTION -->
+    <section class="card chat-card" id="assistant">
+
+      <div id="chatbot">
+
+        <div class="chat-head">
+
+          <div>
+            <h2 data-i18n="assistantTitle">AI Citizen Assistant</h2>
+
+            <p class="subtitle" data-i18n="assistantSubtitle">
+              Ask about ward services in Nepali or English
+            </p>
+          </div>
+
+          <div class="chat-controls">
+
+            <div id="language-switch" class="lang-switch" role="group" aria-label="Language">
+
+              <button type="button" id="lang-en" class="lang-btn active" data-lang="en">
+                English
+              </button>
+
+              <button type="button" id="lang-ne" class="lang-btn" data-lang="ne">
+                नेपाली
+              </button>
+
+            </div>
+
+            <button type="button" id="clear-chat" class="icon-btn" title="Clear chat" aria-label="Clear chat">
+
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 6h18M8 6V4h8v2M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+              </svg>
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <div id="chat-box" class="chat-box" role="log" aria-live="polite"></div>
+
+        <div id="suggested-questions" class="suggested-questions"></div>
+
+        <div id="chat-input-area" class="input-area">
+
+          <button type="button" id="voice-btn" class="voice-btn" title="Voice input" aria-label="Voice input">
+
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+              <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+
+          </button>
+
+          <input
+            type="text"
+            id="user-question"
+            autocomplete="off"
+            placeholder="Type or speak your question..."
+            data-i18n-placeholder="inputPlaceholder"
+          />
+
+          <button id="send-button" type="button" aria-label="Send">
+
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+
+          </button>
+
+        </div>
+
+        <p id="voice-status" class="voice-status" aria-live="polite"></p>
+
+        <p class="disclaimer" data-i18n="disclaimer">
+          Information assistant only — not an official registration portal.
+          Please confirm requirements with the ward office.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    © Gundu Smart Ward · Suryabinayak Municipality, Ward No. 7, Bhaktapur · Demo 2026
+
+    <span id="pwa-status" class="pwa-status"></span>
+
+    <div style="margin-top: 10px;">
+      <a href="#top" style="color: inherit; text-decoration: underline;">
+        Back to Top ↑
+      </a>
+    </div>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script src="kb.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+
+      window.addEventListener("load", () => {
+
+        navigator.serviceWorker.register("./sw.js").then(() => {
+
+          const el = document.getElementById("pwa-status");
+
+          if (el) el.textContent = " · Offline ready";
+
+        }).catch(() => {});
+
+      });
+
+    }
+  </script>
+
+</body>
+</html>
